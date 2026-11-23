@@ -1,0 +1,277 @@
+/* ==========================================================================
+   PokéBonk Zero — Custom CSS Skin for M5Stack CardputerZero (320x170)
+   Optimized for ST7789v3 1.9" IPS Display (320px x 170px)
+   ========================================================================== */
+
+:root {
+  --cz-screen-w: 320px;
+  --cz-screen-h: 170px;
+  --cz-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --cz-font-mono: "Fira Code", monospace, monospace;
+  --cz-accent-yellow: #ffe600;
+  --cz-accent-red: #ff334b;
+  --cz-accent-cyan: #00f0ff;
+  --cz-bg-dark: #0f0d1b;
+  --cz-card-bg: rgba(22, 19, 41, 0.94);
+  --cz-card-border: rgba(255, 230, 0, 0.45);
+}
+
+/* Force exact canvas viewport dimensions */
+html, body {
+  width: 320px !important;
+  height: 170px !important;
+  max-width: 320px !important;
+  max-height: 170px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background-color: var(--cz-bg-dark) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: none !important; /* Hide mouse cursor on handheld */
+}
+
+#game {
+  width: 320px !important;
+  height: 170px !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  image-rendering: pixelated !important;
+  image-rendering: crisp-edges !important;
+}
+
+/* --------------------------------------------------------------------------
+   Micro HUD Overlay
+   -------------------------------------------------------------------------- */
+.cz-hud-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 170px;
+  pointer-events: none;
+  z-index: 999;
+  font-family: var(--cz-font);
+}
+
+/* Ultra-slim Top Status Bar (Health, XP, Level, Timer) */
+.cz-status-bar {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  right: 4px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+.cz-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Miniature Gauge Bars (3px tall) */
+.cz-gauge {
+  width: 48px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cz-gauge-fill-hp {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ff334b, #2ecc71);
+  transition: width 0.15s ease-out;
+}
+
+.cz-gauge-fill-xp {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3498db, #00f0ff);
+  transition: width 0.1s ease-out;
+}
+
+.cz-hud-chip {
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 8px;
+  line-height: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Compact Level-Up Modal Overlay (Fits 170px height)
+   -------------------------------------------------------------------------- */
+.cz-level-up-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 8, 20, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  box-sizing: border-box;
+  z-index: 2000;
+  pointer-events: auto;
+}
+
+.cz-level-up-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--cz-accent-yellow);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.cz-upgrade-cards {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.cz-upgrade-card {
+  flex: 1;
+  max-width: 98px;
+  height: 120px;
+  background: var(--cz-card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 2px;
+  box-sizing: border-box;
+  position: relative;
+  transition: transform 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.cz-upgrade-card.selected,
+.cz-upgrade-card:hover {
+  border-color: var(--cz-accent-yellow);
+  box-shadow: 0 0 6px rgba(255, 230, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.cz-key-badge {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  background: var(--cz-accent-yellow);
+  color: #000;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 1px 3px;
+  border-radius: 2px;
+  line-height: 9px;
+}
+
+.cz-card-icon {
+  width: 32px;
+  height: 32px;
+  margin: 6px 0 2px 0;
+  image-rendering: pixelated;
+}
+
+.cz-card-name {
+  font-size: 8px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  line-height: 10px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 90%;
+}
+
+.cz-card-desc {
+  font-size: 7px;
+  color: #b0afbe;
+  text-align: center;
+  line-height: 9px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  padding: 0 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Settings & Hardware Overlay (Accessible via Tab or Controller Guide)
+   -------------------------------------------------------------------------- */
+.cz-settings-drawer {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 12, 26, 0.96);
+  z-index: 3000;
+  display: none;
+  flex-direction: column;
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+
+.cz-settings-drawer.open {
+  display: flex;
+}
+
+.cz-settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+}
+
+.cz-settings-header h2 {
+  font-size: 10px;
+  margin: 0;
+  color: var(--cz-accent-cyan);
+}
+
+.cz-settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 8px;
+  color: #ddd;
+}
+
+.cz-setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cz-setting-val {
+  font-weight: 700;
+  color: var(--cz-accent-yellow);
+}
+
+.cz-settings-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 3px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7px;
+  color: #888;
+}

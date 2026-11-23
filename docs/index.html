@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokéBonk Zero — 3D Pocket Survivors for M5Stack CardputerZero</title>
+  <meta name="description" content="Official port of PokéBonk for M5Stack CardputerZero with native 46-key controls, Bluetooth/USB gamepad support, micro-HUD for 320x170, and OTA updates.">
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpg">
+  <style>
+    :root {
+      --primary: #ffe600;
+      --primary-glow: rgba(255, 230, 0, 0.45);
+      --accent-red: #ff334b;
+      --accent-cyan: #00f0ff;
+      --bg: #0c0a17;
+      --surface: #141124;
+      --surface-border: rgba(255, 255, 255, 0.12);
+      --text: #f0f0f5;
+      --text-muted: #9594a8;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "Fira Code", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--surface-border);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 3rem auto 4rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 230, 0, 0.12);
+      border: 1px solid rgba(255, 230, 0, 0.3);
+      color: var(--primary);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: 3.25rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #fff 40%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #0c0a17;
+      box-shadow: 0 4px 18px var(--primary-glow);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px var(--primary-glow);
+    }
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      color: #fff;
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Showcase Visual */
+    .showcase-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      background: #000;
+    }
+    .showcase-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .showcase-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(12, 10, 23, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Feature Grid */
+    .features {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-title h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: all 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: #fff;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Hardware & Controls Preview */
+    .interactive-section {
+      background: #110e20;
+      border-top: 1px solid var(--surface-border);
+      border-bottom: 1px solid var(--surface-border);
+      padding: 4rem 2rem;
+    }
+    .interactive-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .controls-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+    }
+    .controls-table th, .controls-table td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+    .controls-table th {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .key-badge {
+      display: inline-block;
+      background: #25203b;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--primary);
+    }
+
+    /* Specs & Code Box */
+    .code-box {
+      background: #08060f;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: #38ef7d;
+      overflow-x: auto;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1200px;
+      margin: 4rem auto 2rem auto;
+      padding: 2rem;
+      border-top: 1px solid var(--surface-border);
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { color: var(--primary); }
+
+    @media (max-width: 900px) {
+      .hero, .interactive-container { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <img src="../assets/logo.jpg" alt="PokéBonk Zero Logo">
+      <span>PokéBonk Zero</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="CONTROLLERS.html">Controllers</a></li>
+      <li><a href="INSTALLATION.html">Install Guide</a></li>
+      <li><a href="SETTINGS_AND_PERFORMANCE.html">Settings</a></li>
+      <li><a href="AUTO_UPDATER.html">Auto-Updater</a></li>
+      <li><a href="ARCHITECTURE.html">Architecture</a></li>
+      <li><a href="https://github.com/forest/pokebonk-cardputerzero">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div>
+      <div class="hero-badge">⚡ M5Stack CardputerZero Edition</div>
+      <h1>Pocket Survivors. 151 Pokémon. In Your Hand.</h1>
+      <p>
+        The official handheld Linux port of <strong>PokéBonk</strong>. Engineered with 
+        hardware-accelerated WebGL for the 1.9" ST7789v3 IPS display, native 46-key keyboard mapping,
+        Bluetooth & USB gamepad support, and zero-touch OTA updates.
+      </p>
+      <div class="hero-actions">
+        <a href="INSTALLATION.html" class="btn btn-primary">Download .deb / AppStore</a>
+        <a href="CONTROLLERS.html" class="btn btn-outline">Controller Setup Guide</a>
+      </div>
+    </div>
+    <div class="showcase-frame">
+      <img src="../assets/gameplay-showcase.jpg" alt="M5Stack CardputerZero running PokéBonk">
+      <div class="showcase-badge">🎮 Real Hardware: 320x170 @ 60 FPS</div>
+    </div>
+  </header>
+
+  <!-- Key Features -->
+  <section class="features">
+    <div class="section-title">
+      <h2>Engineered for Handheld Cyberdecks</h2>
+      <p>Tailored specifically for the Raspberry Pi CM0 processor and 512MB RAM</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🎮</div>
+        <h3>Bluetooth & USB Controllers</h3>
+        <p>Pair 8BitDo Micro, Xbox, DualSense, or plug in any USB OTG gamepad. Enjoy 360° analog movement and haptic dual-rumble feedback.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⌨️</div>
+        <h3>Native 46-Key Controls</h3>
+        <p>Tactile handheld controls using the built-in TCA8418 matrix keyboard. Use 1, 2, and 3 keys for instant upgrade choices without touch or mouse.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>WPE WebKit Kiosk Engine</h3>
+        <p>Runs smoothly within an ultra-lean ~80MB RAM footprint. Direct DRM/KMS hardware WebGL execution with zero swap thrashing.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>Atomic OTA Auto-Updates</h3>
+        <p>Background update checker synchronizes balance patches and new Pokémon rosters over Wi-Fi without wiping local progress or saves.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎛️</div>
+        <h3>On-Device Settings Drawer</h3>
+        <p>Adjust ST7789v3 backlight brightness, ALSA master audio, 30/60 FPS power caps, and monitor battery percentage in real-time.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💾</div>
+        <h3>100% Offline Save Persistence</h3>
+        <p>Full local sandbox backend. Keep all your Pokémon unlocks, research levels, biomes, and medal achievements offline forever.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Controls & Hardware Section -->
+  <section class="interactive-section">
+    <div class="interactive-container">
+      <div>
+        <h2>Universal Control Matrix</h2>
+        <p style="color:var(--text-muted); margin-top:0.5rem;">
+          Play directly using the built-in physical keyboard or pair your favorite pocket controller.
+        </p>
+        <table class="controls-table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>46-Key Keyboard</th>
+              <th>Bluetooth / USB Gamepad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Move Character</td>
+              <td><span class="key-badge">W</span> <span class="key-badge">A</span> <span class="key-badge">S</span> <span class="key-badge">D</span> / Arrows</td>
+              <td><span class="key-badge">D-Pad</span> / <span class="key-badge">Left Stick</span></td>
+            </tr>
+            <tr>
+              <td>Primary Action / Confirm</td>
+              <td><span class="key-badge">Space</span> / <span class="key-badge">Enter</span></td>
+              <td><span class="key-badge">A Button</span> (Cross)</td>
+            </tr>
+            <tr>
+              <td>Dash / Ultimate</td>
+              <td><span class="key-badge">E</span> / <span class="key-badge">Shift</span></td>
+              <td><span class="key-badge">X Button</span> / <span class="key-badge">B Button</span></td>
+            </tr>
+            <tr>
+              <td>Select Upgrade #1 / #2 / #3</td>
+              <td><span class="key-badge">1</span> <span class="key-badge">2</span> <span class="key-badge">3</span></td>
+              <td><span class="key-badge">L1</span> <span class="key-badge">R1</span> <span class="key-badge">L2</span></td>
+            </tr>
+            <tr>
+              <td>Pause / Resume</td>
+              <td><span class="key-badge">Esc</span></td>
+              <td><span class="key-badge">Start</span></td>
+            </tr>
+            <tr>
+              <td>Settings & Brightness</td>
+              <td><span class="key-badge">Tab</span></td>
+              <td><span class="key-badge">Select</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h2>Quick Install Terminal</h2>
+        <p style="color:var(--text-muted); margin-bottom:1rem;">Install directly on your CardputerZero via apt:</p>
+        <div class="code-box">
+# 1. Update CardputerZero packages<br>
+sudo apt update<br><br>
+# 2. Download and install package<br>
+wget https://github.com/forest/pokebonk-cardputerzero/releases/latest/download/pokebonk-zero_1.0.0_arm64.deb<br>
+sudo apt install ./pokebonk-zero_1.0.0_arm64.deb -y<br><br>
+# 3. Launch from APPLaunch menu or terminal<br>
+pokebonk-zero
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <strong>PokéBonk Zero</strong> — Non-profit fan-game port. Not affiliated with Nintendo or Game Freak.
+    </div>
+    <div>
+      <a href="https://github.com/forest/pokebonk-cardputerzero">GitHub Repository</a> · 
+      <a href="https://pokebonk.com">Original Web Game</a>
+    </div>
+  </footer>
+
+</body>
+</html>

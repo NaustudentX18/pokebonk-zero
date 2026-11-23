@@ -1,0 +1,30 @@
+{
+  "name": "pokebonk-zero",
+  "title": "PokéBonk Zero",
+  "description": "3D Survivor Roguelite Pokémon fan game for CardputerZero with native controls, Bluetooth/USB controller support, and auto-updates.",
+  "version": "1.0.0",
+  "category": "Games",
+  "author": "PokéBonk Community",
+  "license": "AGPL-3.0",
+  "homepage": "https://github.com/forest/pokebonk-cardputerzero",
+  "repository": "https://github.com/forest/pokebonk-cardputerzero",
+  "icon": "assets/icon.png",
+  "banner": "assets/logo.jpg",
+  "executable": "/opt/pokebonk-cardputerzero/src/runtime/cz-launcher.sh",
+  "architecture": "arm64",
+  "hardware": {
+    "device": "M5Stack CardputerZero",
+    "processor": "Raspberry Pi CM0 (Broadcom VC4)",
+    "screen": "320x170 ST7789v3 IPS",
+    "keyboard": "46-Key TCA8418 QWERTY Matrix",
+    "audio": "ES8389 ALSA I2S",
+    "controllers": ["Internal Keyboard", "Bluetooth HID Gamepad", "USB Gamepad"]
+  },
+  "dependencies": [
+    "cog",
+    "libwpe-backend-fdo-1.0-1",
+    "alsa-utils",
+    "python3",
+    "curl"
+  ]
+}

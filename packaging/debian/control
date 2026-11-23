@@ -1,0 +1,13 @@
+Package: pokebonk-zero
+Version: 1.0.0
+Section: games
+Priority: optional
+Architecture: arm64
+Depends: cog, libwpe-backend-fdo-1.0-1, alsa-utils, python3, curl
+Maintainer: PokéBonk Community <community@pokebonk.com>
+Homepage: https://github.com/forest/pokebonk-cardputerzero
+Description: 3D Survivor Roguelite Pokémon fan game for CardputerZero
+ PokéBonk Zero is a native port of PokéBonk optimized for the M5Stack CardputerZero.
+ Features full 46-key matrix keyboard controls, Bluetooth and USB gamepad support,
+ an ultra-compact 320x170 responsive micro-HUD, local offline save persistence,
+ and background OTA auto-updates.

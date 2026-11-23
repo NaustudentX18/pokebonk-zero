@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=PokéBonk Zero
+GenericName=3D Survivor Roguelite
+Comment=Survive endless Pokémon hordes on CardputerZero
+Exec=/opt/pokebonk-cardputerzero/src/runtime/cz-launcher.sh
+Icon=/opt/pokebonk-cardputerzero/assets/logo.jpg
+Terminal=false
+Type=Application
+Categories=Game;ArcadeGame;ActionGame;
+Keywords=pokemon;survivor;roguelite;cardputer;arcade;
+StartupNotify=false
+X-CardputerZero-Screen=320x170
+X-CardputerZero-Category=Games
