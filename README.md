@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="assets/icon-96.png" alt="PokéBonk Zero App Icon" width="96" height="96" style="border-radius: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.6); margin-bottom: 8px;">
+
+<br>
+
 <img src="assets/logo.jpg" alt="PokéBonk Zero Logo" width="680" style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 
 # PokéBonk Zero for M5Stack CardputerZero
