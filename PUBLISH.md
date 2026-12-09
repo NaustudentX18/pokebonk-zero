@@ -8,12 +8,12 @@ This document records the official packaging, metadata, assets, and submission s
 
 * **Display Name:** PokéBonk Zero
 * **Package Name:** `pokebonk-zero`
-* **Version:** `1.0.0`
-* **Revision:** `1.0.0-m5stack1`
+* **Version:** `1.0.1`
+* **Revision:** `1.0.1`
 * **Architecture:** `arm64` (AArch64)
 * **Category:** Games
 * **License:** AGPL-3.0
-* **Homepage:** <https://github.com/forest/pokebonk-cardputerzero>
+* **Homepage:** <https://github.com/NaustudentX18/pokebonk-zero>
 * **Maintainer:** forest <forest@localhost>
 * **Execution Contract:** WPE WebKit + Cog Kiosk Launcher (`Terminal=false`)
 
@@ -21,9 +21,9 @@ This document records the official packaging, metadata, assets, and submission s
 
 ## 2. Packaged Artifact
 
-* **Debian Package:** `build/applauncher-packages/pokebonk-zero_1.0.0-m5stack1_arm64.deb`
+* **Debian Package:** `build/applauncher-packages/pokebonk-zero_1.0.1_arm64.deb`
 * **Desktop File:** `/usr/share/APPLaunch/applications/pokebonk-zero.desktop`
-* **Launcher Target:** `/usr/share/APPLaunch/bin/cz-launcher.sh`
+* **Launcher Target:** `/usr/share/APPLaunch/bin/pokebonk-zero`
 * **Icon Path:** `/usr/share/APPLaunch/share/images/pokebonk-zero.png`
 
 ---

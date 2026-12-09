@@ -19,11 +19,11 @@ If you have downloaded the release `.deb` file directly from GitHub:
 
 ```bash
 # 1. Download the latest arm64 package
-wget https://github.com/forest/pokebonk-cardputerzero/releases/latest/download/pokebonk-zero_1.0.0_arm64.deb
+wget https://github.com/NaustudentX18/pokebonk-zero/releases/latest/download/pokebonk-zero_1.0.1_arm64.deb
 
 # 2. Install using apt (resolves all WPE WebKit and ALSA dependencies automatically)
 sudo apt update
-sudo apt install ./pokebonk-zero_1.0.0_arm64.deb -y
+sudo apt install ./pokebonk-zero_1.0.1_arm64.deb -y
 
 # 3. Launch from terminal or APPLaunch menu
 pokebonk-zero
@@ -53,19 +53,12 @@ sudo apt install -y \
 ### Installation Steps:
 ```bash
 # 1. Clone repository
-git clone https://github.com/forest/pokebonk-cardputerzero.git /tmp/pokebonk-src
+git clone https://github.com/NaustudentX18/pokebonk-zero.git /tmp/pokebonk-src
 cd /tmp/pokebonk-src
+./packaging/build-deb.sh
+sudo apt install ./build/applauncher-packages/pokebonk-zero_1.0.1_arm64.deb
 
-# 2. Run install script
-sudo mkdir -p /opt/pokebonk-cardputerzero
-sudo cp -r * /opt/pokebonk-cardputerzero/
-sudo chmod +x /opt/pokebonk-cardputerzero/src/runtime/*.sh
-
-# 3. Install desktop entry and launcher symlink
-sudo cp packaging/debian/pokebonk-cz.desktop /usr/share/applications/
-sudo ln -sf /opt/pokebonk-cardputerzero/src/runtime/cz-launcher.sh /usr/local/bin/pokebonk-zero
-
-# 4. Initialize local assets & run
+# Launch from APPLaunch. Esc or a long Home press returns to the menu.
 pokebonk-zero
 ```
 

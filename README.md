@@ -7,6 +7,9 @@
 <img src="assets/logo.jpg" alt="PokéBonk Zero Logo" width="680" style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 
 # PokéBonk Zero for M5Stack CardputerZero
+
+> **Status, 2026-12-09.** 1.0.0 does not load on a Cardputer Zero. The `.deb` is a launcher, an icon, and a `.desktop` file. The launcher exits because `/opt/pokebonk-cardputerzero/game` is not in the package, and APPLaunch treats that exit as a return to the menu. The game is `https://pokebonk.com/`, not a file bundled here. `cog` is not installed by 1.0.0. 1.0.1 stays on the panel and says so when `cog` is missing. It is not a verified 60 FPS hardware port.
+
 ### 3D Pocket Survivors Fan Game — Pocket Edition
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
@@ -24,7 +27,7 @@
 
 <div align="center">
   <img src="assets/gameplay-showcase.jpg" alt="M5Stack CardputerZero running PokéBonk Zero" width="680" style="border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);">
-  <p><em>Real hardware capture: PokéBonk running at 320x170 @ 60 FPS on the M5Stack CardputerZero</em></p>
+  <p><em>Promotional image. Not a verified capture from a Cardputer Zero running this package.</em></p>
 </div>
 
 ---
@@ -89,9 +92,9 @@ Unlike standard desktop wrappers that crash on 512MB RAM, **PokéBonk Zero** use
 ### Option 2: Install via Debian `.deb` Package
 ```bash
 # Download and install arm64 package
-wget https://github.com/forest/pokebonk-cardputerzero/releases/latest/download/pokebonk-zero_1.0.0_arm64.deb
+wget https://github.com/NaustudentX18/pokebonk-zero/releases/latest/download/pokebonk-zero_1.0.1_arm64.deb
 sudo apt update
-sudo apt install ./pokebonk-zero_1.0.0_arm64.deb -y
+sudo apt install ./pokebonk-zero_1.0.1_arm64.deb -y
 
 # Launch
 pokebonk-zero
